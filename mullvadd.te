@@ -1,4 +1,4 @@
-policy_module(mullvadd, 1.0.0)
+policy_module(mullvadd, 1.1.0)
 
 ########################################
 # Declarations
@@ -39,8 +39,6 @@ manage_lnk_files_pattern(mullvadd_t, mullvadd_cache_t, mullvadd_cache_t)
 ########################################
 # CGroup
 
-allow mullvadd_t self:capability { dac_override };
-
 gen_require(`
     type cgroup_t;
 ')
@@ -57,9 +55,7 @@ gen_require(`
     type etc_t;
 ')
 
-allow mullvadd_t net_conf_t:lnk_file { watch getattr read };
 allow mullvadd_t net_conf_t:file { watch open getattr write read };
-allow mullvadd_t net_conf_t:dir { search open getattr write read };
 
 allow mullvadd_t etc_t:dir { write add_name remove_name };
 type_transition mullvadd_t etc_t:file mullvadd_etc_t "resolv.conf.mullvadbackup";

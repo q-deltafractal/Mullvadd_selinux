@@ -10,18 +10,16 @@ restorecon -R /var/cache/mullvad-vpn; \
 %define selinux_policyver 45.28-1
 
 Name:   mullvadd_selinux
-Version:	1.0
+Version:	1.1.0
 Release:	1%{?dist}
 Summary:	SELinux policy module for mullvad-daemon
 
 Group:	System Environment/Base
 License:	MIT
-# This is an example. You will need to change it.
-# For a complete guide on packaging your policy
-# see https://fedoraproject.org/wiki/SELinux/IndependentPolicy
 URL:		https://github.com/q-deltafractal/Mullvadd_selinux
 Source0:	mullvadd.pp
 Source1:	mullvadd.if
+Source2:    mullvadd_selinux_dropin.conf
 
 
 Requires: policycoreutils-python-utils, libselinux-utils
@@ -36,15 +34,13 @@ This package installs and sets up the SELinux policy security module for mullvad
 install -d %{buildroot}%{_datadir}/selinux/packages
 install -m 644 %{SOURCE0} %{buildroot}%{_datadir}/selinux/packages
 install -d %{buildroot}%{_datadir}/selinux/devel/include/contrib
-install -m 644 %{SOURCE1} %{buildroot}%{_datadir}/selinux/devel/include/contrib/
-
+install -m 644 %{SOURCE1} %{buildroot}%{_datadir}/selinux/devel/include/contrib
+install -d %{buildroot}%{_unitdir}/mullvad-daemon.service.d
+install -m 644 %{SOURCE2} %{buildroot}%{_unitdir}/mullvad-daemon.service.d
 
 %post
 semodule -n -i %{_datadir}/selinux/packages/mullvadd.pp
 
-if [ $1 -eq 1 ]; then
-
-fi
 if /usr/sbin/selinuxenabled ; then
     /usr/sbin/load_policy
     %relabel_files
@@ -65,9 +61,5 @@ exit 0
 %files
 %attr(0600,root,root) %{_datadir}/selinux/packages/mullvadd.pp
 %{_datadir}/selinux/devel/include/contrib/mullvadd.if
-
-
-%changelog
-* Mon Dec 14 2026 q-deltafractal 283445376+q-deltafractal@users.noreply.github.com 1.0-1
-- Initial version
+%attr(0644,root,root) %{_unitdir}/mullvad-daemon.service.d/mullvadd_selinux_dropin.conf
 

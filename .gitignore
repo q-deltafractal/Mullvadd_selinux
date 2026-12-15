@@ -1,4 +1,3 @@
 *.pp
-*.rpm
 tmp/
-noarch/
+rpm/
