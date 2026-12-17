@@ -19,7 +19,7 @@ License:	MIT
 URL:		https://github.com/q-deltafractal/Mullvadd_selinux
 Source0:	mullvadd.pp
 Source1:	mullvadd.if
-Source2:    mullvadd_selinux_dropin.conf
+Source2:    10-mullvadd-selinux.conf
 
 
 Requires: policycoreutils-python-utils, libselinux-utils
@@ -61,5 +61,5 @@ exit 0
 %files
 %attr(0600,root,root) %{_datadir}/selinux/packages/mullvadd.pp
 %{_datadir}/selinux/devel/include/contrib/mullvadd.if
-%attr(0644,root,root) %{_unitdir}/mullvad-daemon.service.d/mullvadd_selinux_dropin.conf
+%attr(0644,root,root) %{_unitdir}/mullvad-daemon.service.d/10-mullvadd-selinux.conf
 

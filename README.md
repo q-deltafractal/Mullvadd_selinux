@@ -4,7 +4,7 @@ SELinux module for mullvad-daemon. Its purpose is to limit rootful daemon only t
 
 Works only with static `/etc/resolv.conf`. To use the policy with `systemd-resolved`, remove and create a new `/etc/resolv.conf` with content from `/run/systemd/resolve/stub-resolv.conf`
 
-To add to the policy, the repository also has a [dropin file](mullvadd_selinux_dropin.conf) for the mullvad service _(mounting cgroup v1 and forcing `resolv.conf` type)_
+To add to the policy, the repository also has a [dropin file](10-mullvadd-selinux.conf) for the mullvad service _(mounting cgroup v1 and forcing `resolv.conf` type)_
 
 gui and `mullvad-exclude` were not touched, i.e. they will have access to everything that a standard application has, therefore the goal is not to protect from the developer, in this implementation it is hardly possible
 _(especially with `mullvad-exclude`, only if you don't use mullvad rpm repository and track every change of code before compiling it)_
@@ -45,7 +45,7 @@ Instead of `./mullvadd.sh` use
 Apply dropin
 ```
 mkdir /etc/systemd/system/mullvad-daemon.service.d
-cp mullvadd_selinux_dropin.conf /etc/systemd/system/mullvad-daemon.service.d
+cp 10-mullvadd-selinux.conf /etc/systemd/system/mullvad-daemon.service.d
 ```
 
 System reboot too. Done
@@ -55,9 +55,9 @@ To uninstall execute
 ./mullvadd.sh -r
 ```
 
-## Additionally
+## additionally
 
-If you don't use split tunnel _(aka `mullvad-exclude`)_ you can create your dropin in `/etc/systemd/system/mullvad-daemon.service.d/mullvadd_selinux_local.conf` with content
+If you don't use split tunnel _(aka `mullvad-exclude`)_ you can create your dropin in `/etc/systemd/system/mullvad-daemon.service.d/90-mullvadd-selinux-local.conf` with content
 ```
 [Service]
 ExecStartPre=
